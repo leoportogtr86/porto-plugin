@@ -1,0 +1,17 @@
+name: DSP
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure independent DSP
+        run: cmake --preset dsp-debug
+      - name: Build
+        run: cmake --build --preset dsp-debug
+      - name: Test
+        run: ctest --preset dsp-debug

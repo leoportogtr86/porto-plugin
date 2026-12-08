@@ -1,0 +1,32 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "dsp-debug",
+      "displayName": "DSP sem dependências externas",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/dsp-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "BUILD_TESTING": "ON",
+        "PORTO_BUILD_STANDALONE": "OFF"
+      }
+    },
+    {
+      "name": "macos-debug",
+      "inherits": "dsp-debug",
+      "displayName": "Standalone macOS + testes",
+      "binaryDir": "${sourceDir}/build/macos-debug",
+      "cacheVariables": { "PORTO_BUILD_STANDALONE": "ON" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "dsp-debug", "configurePreset": "dsp-debug" },
+    { "name": "macos-debug", "configurePreset": "macos-debug" }
+  ],
+  "testPresets": [
+    { "name": "dsp-debug", "configurePreset": "dsp-debug", "output": { "outputOnFailure": true } },
+    { "name": "macos-debug", "configurePreset": "macos-debug", "output": { "outputOnFailure": true } }
+  ]
+}

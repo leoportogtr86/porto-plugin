@@ -1,0 +1,20 @@
+/build/
+/third_party/*
+!/third_party/README.md
+.DS_Store
+.cache/
+.vscode/
+*.dSYM/
+CMakeUserPresets.json
+
+# Credentials, signing material and personal captures
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+/local/
+.openai/
